@@ -69,7 +69,7 @@ void _createiOSSplash({
   if (imagePath != null) {
     _applyImageiOS(imagePath: imagePath, list: _iOSSplashImages);
   } else {
-    final splashImage = Image(width: 1, height: 1);
+    final splashImage = Image(1, 1);
     for (final template in _iOSSplashImages) {
       final file =
           File(_flavorHelper.iOSAssetsLaunchImageFolder + template.fileName);
@@ -426,12 +426,12 @@ void _createBackground({
   required String darkBackgroundImageDestination,
 }) {
   if (colorString != null) {
-    final background = Image(width: 1, height: 1);
+    final background = Image(1, 1);
     final redChannel = int.parse(colorString.substring(0, 2), radix: 16);
     final greenChannel = int.parse(colorString.substring(2, 4), radix: 16);
     final blueChannel = int.parse(colorString.substring(4, 6), radix: 16);
-    background.clear(
-      ColorRgb8(redChannel, greenChannel, blueChannel),
+    background.fill(
+      getColor(redChannel, greenChannel, blueChannel),
     );
     final file = File(backgroundImageDestination);
     file.createSync(recursive: true);
@@ -446,11 +446,13 @@ void _createBackground({
   }
 
   if (darkColorString != null) {
-    final background = Image(height: 1, width: 1);
+    final background = Image(1, 1);
     final redChannel = int.parse(darkColorString.substring(0, 2), radix: 16);
     final greenChannel = int.parse(darkColorString.substring(2, 4), radix: 16);
     final blueChannel = int.parse(darkColorString.substring(4, 6), radix: 16);
-    background.clear(ColorRgb8(redChannel, greenChannel, blueChannel));
+    background.fill(
+      getColor(redChannel, greenChannel, blueChannel),
+    );
     final file = File(darkBackgroundImageDestination);
     file.createSync(recursive: true);
     file.writeAsBytesSync(encodePng(background));
